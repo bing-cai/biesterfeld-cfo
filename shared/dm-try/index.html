@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Demand Match</title>
+<!-- "Try our product" from demandmatch.io (sales page #product, 2026-12-08), copied as it is: the real app with sample data
+     in a window, "Click to try it", the corner button for full screen. It lives in its own frame (version-8/try.js puts it
+     in the CFO page under the calculator) because the CFO page runs an older build of the same app with the same names
+     (BFApp, Engine, SAMPLE, .bfa-*). Language: ?lang=en|de. Files: app/, css/, icons/, logos/, fonts/, product.js, all
+     copied unchanged from 10_DemandMatch_Atelier-roi/assets (live 0ed834b, same hashes as demandmatch.io). -->
+<script>document.documentElement.lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'de'; window.SHARED_BASE = './';</script>
+<link rel="stylesheet" href="icons/style.css">
+<link rel="stylesheet" href="app/app.css">
+<link rel="stylesheet" href="app/ae.css">
+<link rel="stylesheet" href="app/gantt.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/type.css">
+<link rel="stylesheet" href="css/freight.css">
+<link rel="stylesheet" href="css/product.css">
+<style>
+  /* the frame is the window: the CFO page gives the iframe its size, radius and shadow; inside, the app fills it */
+  html, body { height: 100%; margin: 0; background: #fff; overflow: hidden; }
+  html .p-play.s-play { height: 100%; padding: 0; background: #fff; }
+  html .s-play .s-try { height: 100%; }
+  html .s-play .s-try .win.s-app { display: block; height: 100%; border-radius: 0; box-shadow: none; }
+  html .s-play .s-try .win.s-app:fullscreen { height: 100dvh; }
+</style>
+</head>
+<body>
+<section class="p-play s-play">
+  <div class="pt s-try">
+    <div class="win p-app s-app" data-inline-app>
+      <div class="win-app"></div>
+      <button class="win-try" type="button"><span><i class="ph-light ph-cursor-click" aria-hidden="true"></i><b data-try></b></span></button>
+      <button class="win-full" type="button"><i class="ph-light ph-corners-out" aria-hidden="true"></i></button>
+    </div>
+  </div>
+</section>
+<script>(() => { const en = document.documentElement.lang === 'en';
+  document.querySelector('[data-try]').textContent = en ? 'Click to try it' : 'Zum Ausprobieren klicken';
+  document.querySelector('.win-full').setAttribute('aria-label', en ? 'Full screen' : 'Vollbild'); })();</script>
+<script src="app/engine.js"></script>
+<script src="app/sample.js"></script>
+<script src="app/gantt.js"></script>
+<script src="app/ae.js"></script>
+<script src="app/app.js"></script>
+<script src="product.js"></script>
+</body>
+</html>
